@@ -45,8 +45,20 @@ The full, interactive documentation is available in Swagger UI once the service 
 **Prerequisites:** Java 21, Maven, MySQL 8
 
 1. Create a MySQL database named `movies` and a user with access to it.
-2. Set the database URL, username and password in `src/main/resources/application.properties`
-   (`spring.datasource.*`).
+2. Set the database connection as environment variables (no credentials are stored in the code):
+
+   | Variable | Required | Default |
+   |---|---|---|
+   | `DB_USERNAME` | yes | |
+   | `DB_PASSWORD` | yes | |
+   | `DB_URL` | no | `jdbc:mysql://localhost:3306/movies` |
+
+   ```bash
+   export DB_USERNAME=your_user
+   export DB_PASSWORD=your_password
+   ```
+
+   In IntelliJ or Eclipse, add them to the run configuration's environment variables instead.
 3. Start the service:
 
    ```bash
@@ -73,6 +85,5 @@ src/main/resources/
 
 ## Possible improvements
 
-- Move database credentials out of `application.properties` into environment variables
 - Add automated tests (unit tests for controllers, integration tests with Testcontainers)
 - Add a recommendation feature on top of the catalogue data (for example, by shared genre, director or actor)
